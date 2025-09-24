@@ -1,45 +1,31 @@
-# ❓ What's the Difference
+# ❓ What's The Difference
 
-Looking at both programs/projects, there's not really anything different (apart from the 'Decrement' button inside **app_state_codelab**) 
+## 1️⃣ Ephemeral State
+```dart
+class _CounterWidgetState extends State<CounterWidget> {
+  int _counter = 0;
+}
+```
+The snippet above could have issues occuring for example:
+- State (_counter) lives inside the widget (CounterWidget).
+- Uses setState to rebuild only that widget.
+- Other widgets in the app cannot access _counter unless you pass it down manually.
 
-Below are other differences other than their looks based on UI.
-
-# 🔍 State Management Approach
-
-| App State Management | Ephemeral State Management |
-| --- | --- |
-| Uses the scoped_model package (scoped_model: ^2.0.0) |  Uses built-in Flutter state management (StatefulWidget + setState) | 
-Implements a separate CounterModel class that extends Model | No external dependencies for state management |
-| State is managed globally and can be shared across multiple widgets | State is local to the widget and managed with _counter variable | 
-| Uses ScopedModel and ScopedModelDescendant for state management | Uses setState() to trigger UI updates |
-
-
-
-# 🎛️ UI Functionality
-```app_state_codelab``` has both **Increment** and **Decrement** buttons with a Counter that can go both up and down
-
-```ephemeral_state_codelab``` Only has an **Increment** buttonand a counter that can only go up
-
-# 📦 Dependencies
-app_state_codelab has:
- 
-```yaml 
-scoped_model: ^2.0.0 dependency
+## 2️⃣ Scoped Model
+```dart
+class CounterModel extends Model {
+  int _counter = 0;
+}
 ```
 
-ephemeral_state_codelab:
-```txt
-**No external state management dependencies**
-```
+The snippet above could also have issues occuring for example:
+- State (_counter) lives inside a model class (CounterModel), not in the widget itself.
+- State persists as long as the ScopedModel is in the widget tree (can be app-wide).
+- Any widget wrapped in ScopedModelDescendant<CounterModel> can read and modify _counter.
 
-# 🏗️ Architecture Differences
-```app_state_codelab:```
-* Separates business logic (CounterModel) from UI
-* Better for sharing state across multiple screens/widgets
-* More complex but scalable approach
 
-```ephemeral_state_codelab:```
 
-* Simple, widget-local state management
-* Perfect for temporary UI state that doesn't need to be shared
-* Simpler but less scalable for complex apps
+## 3️⃣ Advantages of Using App State (Scoped Model)
+1. Cleaner Code
+2. Reactive Updates
+3. Scales Better for Large Apps
